@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { SimpleHeader } from "@/components/PageHero";
+import { LegalSections } from "@/components/Sections";
+import { readDb } from "@/lib/db";
+
+export const revalidate = 3600;
+export const metadata: Metadata = { title: "Impressum", alternates: { canonical: "/impressum" }, robots: { index: true, follow: true } };
+
+export default async function LegalPage() {
+  const page = (await readDb()).pages.impressum;
+  return (
+    <main>
+      <SimpleHeader title={page.title || "Impressum"} />
+      <div className="container-page"><LegalSections page={page} /></div>
+    </main>
+  );
+}
