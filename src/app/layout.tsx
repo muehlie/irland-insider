@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/fraunces/full-italic.css";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/piazzolla/opsz.css";
+import "@fontsource-variable/piazzolla/opsz-italic.css";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c3022",
+  themeColor: "#0c3039",
   width: "device-width",
   initialScale: 1,
 };
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="de">
       <body className="min-h-dvh">
-        <a href="#inhalt" className="sr-only z-[100] rounded bg-moss-900 px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+        <a href="#inhalt" className="sr-only z-[100] rounded bg-atlantic px-4 py-2 text-mist focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
           Zum Inhalt springen
         </a>
         <Header />

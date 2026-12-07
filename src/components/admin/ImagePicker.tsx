@@ -50,7 +50,7 @@ export function ImagePicker({
           const img = byId.get(id);
           if (!img) return null;
           return (
-            <div key={id} className="group relative h-20 w-24 overflow-hidden rounded-lg bg-moss-100">
+            <div key={id} className="group relative h-20 w-24 overflow-hidden rounded-lg bg-limestone">
               <img src={img.thumb} alt={img.alt} className="h-full w-full object-cover" />
               <div className="absolute inset-0 flex items-end justify-between bg-black/0 p-1 opacity-0 transition group-hover:bg-black/30 group-hover:opacity-100 focus-within:opacity-100">
                 {multiple && <button type="button" onClick={() => move(id, -1)} className="rounded bg-white/90 px-1.5 text-xs" aria-label="Nach vorne">←</button>}
@@ -65,8 +65,8 @@ export function ImagePicker({
 
       {open && (
         <div className="fixed inset-0 z-[60] grid place-items-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-label="Bild auswählen">
-          <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-cream shadow-2xl">
-            <div className="flex flex-wrap items-center gap-3 border-b border-moss-800/10 p-4">
+          <div className="flex max-h-[90dvh] w-full max-w-4xl flex-col overflow-hidden rounded-lg bg-mist shadow-2xl">
+            <div className="flex flex-wrap items-center gap-3 border-b border-ink/10 p-4">
               <input className={`${input} max-w-xs`} placeholder="Suchen …" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
               {preferTripId && (
                 <label className="flex items-center gap-2 text-sm">
@@ -84,15 +84,15 @@ export function ImagePicker({
                       type="button"
                       onClick={() => toggle(img.id)}
                       aria-pressed={sel}
-                      className={`relative block aspect-[4/3] w-full overflow-hidden rounded-lg ring-offset-2 ${sel ? "ring-2 ring-moss-700" : ""}`}
+                      className={`relative block aspect-[4/3] w-full overflow-hidden rounded-lg ring-offset-2 ${sel ? "ring-2 ring-atlantic" : ""}`}
                     >
                       <img src={img.thumb} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
-                      {sel && <span className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-moss-800 text-xs text-cream">{multiple ? value.indexOf(img.id) + 1 : "✓"}</span>}
+                      {sel && <span className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-atlantic text-xs text-mist">{multiple ? value.indexOf(img.id) + 1 : "✓"}</span>}
                     </button>
                   </li>
                 );
               })}
-              {!list.length && <li className="col-span-full py-10 text-center text-sm text-stone-soft">Keine Bilder gefunden.</li>}
+              {!list.length && <li className="col-span-full py-10 text-center text-sm text-ink-soft">Keine Bilder gefunden.</li>}
             </ul>
           </div>
         </div>

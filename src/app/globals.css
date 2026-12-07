@@ -1,43 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Archivo (mit Breitenachse) für Überschriften und Bedienelemente, Piazzolla für Lesetext und Irisch */
+  --font-sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Piazzolla Variable", "Iowan Old Style", Georgia, serif;
 
-  /* Farbwelt: Moor, Moos, Atlantik, Stein, Sand – und ein Hauch Gold */
-  --color-moss-950: #142219;
-  --color-moss-900: #1c3022;
-  --color-moss-800: #26402d;
-  --color-moss-700: #33533a;
-  --color-moss-600: #476b47;
-  --color-moss-500: #5f8152;
-  --color-moss-400: #86a06f;
-  --color-moss-300: #b0c39a;
-  --color-moss-100: #e4ead9;
+  /*
+   * Farbwelt aus der Landschaft selbst:
+   * Atlantik (tiefes Petrol), Nebel & nasser Kalkstein (kühles Hell),
+   * Moos & Farn (Land), Stechginster (Gorse) als einziger kräftiger Akzent.
+   */
+  --color-mist: #eef0eb;
+  --color-limestone: #dfe3dc;
+  --color-limestone-dark: #c5ccc3;
+  --color-ink: #12272d;
+  --color-ink-soft: #4d5f63;
+  --color-atlantic: #0c3039;
+  --color-atlantic-deep: #082329;
+  --color-atlantic-light: #1d5563;
+  --color-surf: #9fc1c4;
+  --color-gorse: #f2bd2c;
+  --color-gorse-deep: #9a6f00;
+  --color-moss: #56763f;
+  --color-fern: #a7ba74;
 
-  --color-cream: #f8f5ee;
-  --color-linen: #f1ebdf;
-  --color-beige: #e6dcc8;
-  --color-sand: #cdbb98;
-
-  --color-stone-ink: #2b2e2c;
-  --color-stone-soft: #5d625e;
-  --color-mist: #cfd8da;
-
-  --color-atlantic-900: #172a35;
-  --color-atlantic-700: #2a4a5c;
-  --color-atlantic-500: #4c7488;
-  --color-atlantic-300: #9cb5c2;
-
-  --color-gold: #b38b45;
-  --color-gold-light: #d7b77a;
-
-  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
   color-scheme: light;
-  --header-h: 4.5rem;
+  --header-h: 4.75rem;
 }
 
 html {
@@ -47,10 +40,10 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-stone-ink);
+  background: var(--color-mist);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -61,70 +54,112 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gorse-deep);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-::selection { background: var(--color-moss-300); color: var(--color-moss-950); }
+::selection { background: var(--color-gorse); color: var(--color-atlantic-deep); }
 
 @utility container-page {
-  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
 }
-@utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.22em] uppercase text-gold;
-}
+
+/* Große Überschriften: Archivo, leicht gestreckt, eng gesetzt */
 @utility h-display {
-  @apply font-serif font-light tracking-tight text-balance; font-variation-settings: "SOFT" 100, "WONK" 0;
+  @apply font-sans text-balance;
+  font-weight: 560;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
 }
+@utility h-section {
+  @apply font-sans text-balance;
+  font-weight: 560;
+  font-stretch: 108%;
+  letter-spacing: -0.028em;
+  line-height: 1.02;
+}
+
+/* Irische Zeile wie auf zweisprachigen Wegweisern: kursiv, gemischte Schreibung */
+@utility ga {
+  @apply font-serif italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Kurzes Etikett ohne Versalien und Sperrung */
+@utility label {
+  @apply font-sans text-[0.8125rem] font-medium text-ink-soft;
+}
+
 @utility btn {
-  @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300;
+  @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.9375rem] font-medium leading-none select-none;
+  font-stretch: 104%;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  &:active { transform: scale(0.97); }
 }
 @utility btn-primary {
-  @apply btn bg-moss-800 text-cream hover:bg-moss-700;
+  @apply btn bg-atlantic text-mist hover:bg-atlantic-light;
+}
+@utility btn-gorse {
+  @apply btn bg-gorse text-atlantic-deep hover:bg-[#ffcd45];
 }
 @utility btn-ghost {
-  @apply btn border border-moss-800/25 text-moss-900 hover:border-moss-800/60 hover:bg-moss-100/60;
+  @apply btn border border-ink/20 text-ink hover:border-ink/50;
 }
 @utility btn-light {
-  @apply btn border border-white/40 text-white backdrop-blur-sm hover:bg-white/15;
-}
-@utility card-hover {
-  @apply transition-transform duration-500 ease-out hover:-translate-y-1;
-}
-@utility chip {
-  @apply inline-flex items-center rounded-full border border-moss-800/15 bg-white/60 px-3 py-1 text-xs text-moss-800;
+  @apply btn border border-white/45 text-white backdrop-blur-sm hover:bg-white/15;
 }
 
 /* Fließtext aus dem Markdown-Renderer */
-.prose-irl { @apply text-[1.0625rem] leading-[1.8] text-stone-ink/90; }
-.prose-irl > * + * { margin-top: 1.1em; }
-.prose-irl h2 { @apply font-serif text-2xl font-normal text-moss-900 mt-10; }
-.prose-irl h3 { @apply font-serif text-xl text-moss-900 mt-8; }
-.prose-irl a { @apply text-moss-700 underline decoration-gold/60 underline-offset-4 hover:decoration-gold; }
+.prose-irl { @apply font-serif text-[1.125rem] leading-[1.72] text-ink/90; font-optical-sizing: auto; }
+.prose-irl > * + * { margin-top: 1em; }
+.prose-irl h2 { @apply h-section mt-12 text-[1.75rem] text-ink; }
+.prose-irl h3 { @apply mt-9 font-sans text-xl font-semibold tracking-tight text-ink; }
+.prose-irl a { @apply text-atlantic-light underline decoration-gorse decoration-2 underline-offset-[5px] transition-colors hover:text-ink; }
 .prose-irl ul { @apply list-none pl-0; }
 .prose-irl ul li { @apply relative pl-6; }
-.prose-irl ul li::before { content: ""; @apply absolute left-1 top-[0.75em] h-1.5 w-1.5 rotate-45 bg-gold/80; }
-.prose-irl ol { @apply list-decimal pl-6; }
-.prose-irl li + li { margin-top: 0.35em; }
-.prose-irl blockquote { @apply border-l-2 border-gold/70 pl-5 font-serif text-xl italic text-moss-800; }
-.prose-irl strong { @apply font-semibold text-moss-950; }
+.prose-irl ul li::before { content: ""; @apply absolute left-0.5 top-[0.72em] h-[2px] w-3 bg-gorse-deep/70; }
+.prose-irl ol { @apply list-decimal pl-6 marker:font-sans marker:text-sm marker:text-ink-soft; }
+.prose-irl li + li { margin-top: 0.4em; }
+.prose-irl blockquote { @apply border-l-[3px] border-gorse pl-5 text-[1.35rem] italic leading-snug text-atlantic; }
+.prose-irl strong { @apply font-semibold text-ink; }
 
-/* Dezente Papier-/Leinenstruktur */
-.texture-linen {
-  background-color: var(--color-linen);
-  background-image: radial-gradient(rgba(70, 60, 40, 0.05) 1px, transparent 1px);
-  background-size: 3px 3px;
+/*
+ * Fotos öffnen sich beim Hereinscrollen von unten (clip-path, läuft auf dem Compositor).
+ * Nur wo der Browser scrollgesteuerte Animationen kann und Bewegung erwünscht ist.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes reveal {
+      from { clip-path: inset(18% 0 0 0); opacity: 0.4; }
+      to { clip-path: inset(0 0 0 0); opacity: 1; }
+    }
+  }
+}
+
+/* Feine Höhenlinien als Flächenmuster (dunkle Sektionen) */
+.contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M-20 120c80-40 160 30 240-10s150-90 240-40 120 60 160 30'/%3E%3Cpath d='M-20 160c90-30 150 40 240 0s160-80 240-30 110 50 160 20'/%3E%3Cpath d='M-20 205c95-25 140 45 240 8s170-70 240-20 100 40 160 12'/%3E%3Cpath d='M-20 330c70 30 150-40 230 0s170 80 250 30 100-40 160-10'/%3E%3Cpath d='M-20 372c75 34 150-30 230 6s165 70 250 26 100-30 160-6'/%3E%3Cpath d='M-20 470c100-20 160 50 260 20s160-60 230-20 110 50 150 30'/%3E%3Cpath d='M-20 515c100-14 160 46 260 18s160-50 230-14 110 42 150 24'/%3E%3Ccircle cx='430' cy='300' r='34'/%3E%3Ccircle cx='430' cy='300' r='62'/%3E%3Cellipse cx='120' cy='420' rx='40' ry='22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
 }
 
 /* Leaflet an die Farbwelt anpassen */
-.leaflet-container { font-family: var(--font-sans); background: #dfe7e8; }
-.leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; }
+.leaflet-container { font-family: var(--font-sans); background: #d6e0df; }
+.leaflet-popup-content-wrapper { border-radius: 6px; padding: 0; overflow: hidden; box-shadow: 0 18px 40px -12px rgba(8, 35, 41, 0.45); }
 .leaflet-popup-content { margin: 0; width: 260px !important; }
 .irl-marker { display: grid; place-items: center; }
 .irl-marker span {
-  width: 16px; height: 16px; border-radius: 9999px; background: var(--color-moss-700);
-  box-shadow: 0 0 0 3px var(--color-cream), 0 0 0 4.5px var(--color-gold), 0 4px 10px rgba(0,0,0,.3);
-  transition: transform .2s;
+  width: 14px; height: 14px; border-radius: 9999px; background: var(--color-gorse);
+  box-shadow: 0 0 0 3px var(--color-atlantic), 0 4px 12px rgba(0,0,0,.35);
+  transition: transform 160ms var(--ease-out);
 }
-.irl-marker:hover span { transform: scale(1.25); }
+@media (hover: hover) and (pointer: fine) {
+  .irl-marker:hover span { transform: scale(1.3); }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { SectionNav, StorySections } from "@/components/Sections";
 import { getContext } from "@/lib/queries";
+import { GA } from "@/lib/irish";
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default async function GeneralPage() {
   const heroImg = ctx.imageById.get(page.sections.find((s) => s.imageId)?.imageId ?? "") ?? ctx.publicImages[0];
   return (
     <main>
-      <PageHero eyebrow="Allgemeines" title={page.title} intro={page.intro} image={heroImg} />
+      <PageHero ga={GA.general} kicker="Land und Leute" title={page.title} intro={page.intro} image={heroImg} />
       <div className="container-page">
         <SectionNav page={page} />
         <StorySections page={page} images={ctx.imageById} />

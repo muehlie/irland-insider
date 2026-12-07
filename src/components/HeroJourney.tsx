@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { IRELAND_PATH, IRELAND_VIEWBOX } from "@/lib/ireland-shape";
 import { projectToIreland } from "@/lib/format";
+import { Wordmark } from "@/components/Header";
+import { GA } from "@/lib/irish";
 
 /**
  * Cinematische, scrollgesteuerte Anreise:
@@ -145,15 +147,17 @@ export function HeroJourney({ videoSrc = null }: Props) {
   // Reduzierte Bewegung: ruhiges Standbild statt Animation
   if (mode === "static") {
     return (
-      <section data-hero aria-label="Willkommen" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-moss-950">
+      <section data-hero aria-label="Willkommen" className="relative h-[100svh] min-h-[560px] overflow-hidden bg-atlantic-deep">
         <HeroImg name="landing" priority className="opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
         <div className="absolute inset-0 grid place-items-center px-6 text-center text-white">
           <div>
-            <p className="eyebrow text-gold-light">Willkommen auf</p>
-            <h1 className="h-display mt-3 text-5xl sm:text-7xl">irlandinsider.de</h1>
-            <p className="mx-auto mt-5 max-w-xl font-serif text-xl italic text-white/90">Entdecke Irland durch meine Augen.</p>
-            <a href="#willkommen" className="btn-light mt-8">Los geht’s</a>
+            <p lang="ga" className="ga text-2xl text-gorse">Fáilte</p>
+            <h1 className="mt-3 text-[clamp(3rem,10vw,8.5rem)] leading-none">
+              <Wordmark tone="light" />
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl font-serif text-xl italic text-white/90">Entdecke Irland durch meine Augen.</p>
+            <a href="#willkommen" className="btn-gorse mt-8">Los geht’s</a>
           </div>
         </div>
       </section>
@@ -167,7 +171,7 @@ export function HeroJourney({ videoSrc = null }: Props) {
       aria-label="Virtuelle Anreise nach Irland"
       className={`relative ${mobile ? "h-[480svh]" : "h-[720vh]"}`}
     >
-      <a href="#willkommen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-24 focus:z-30 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-moss-900">
+      <a href="#willkommen" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-24 focus:z-30 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ink">
         Animation überspringen
       </a>
 
@@ -236,35 +240,36 @@ export function HeroJourney({ videoSrc = null }: Props) {
             <div className="l-aerial absolute inset-0 opacity-0 will-change-transform"><HeroImg name="aerial" /></div>
             <div className="l-coast absolute inset-0 opacity-0 will-change-transform"><HeroImg name="coast" /></div>
             <div className="l-landing absolute inset-0 opacity-0 will-change-transform"><HeroImg name="landing" /></div>
-            <div className="l-vignette absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg, rgba(10,20,15,.35) 0%, rgba(10,20,15,0) 35%, rgba(10,20,15,.15) 70%, rgba(248,245,238,1) 100%)" }} />
+            <div className="l-vignette absolute inset-0 opacity-0" style={{ background: "linear-gradient(180deg, rgba(10,20,15,.35) 0%, rgba(10,20,15,0) 35%, rgba(10,20,15,.15) 70%, rgba(238,240,235,1) 100%)" }} />
           </div>
         )}
 
         {/* Texte */}
         <div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
-          <div className="t-1 [text-shadow:0_2px_24px_rgba(10,30,50,.45)]">
-            <p className="eyebrow text-white/90">Willkommen auf</p>
-            <h1 className="h-display mt-3 text-5xl text-white sm:text-7xl lg:text-8xl">
-              irland<span className="italic text-gold-light">insider</span>.de
+          <div className="t-1 text-white [text-shadow:0_2px_30px_rgba(10,30,50,.4)]">
+            <p lang="ga" className="ga text-2xl text-white/90 sm:text-3xl">Fáilte</p>
+            <h1 className="mt-2 text-[clamp(3rem,11vw,10rem)] leading-none">
+              <Wordmark tone="light" />
             </h1>
+            <p className="mt-5 font-serif text-lg italic text-white/85 sm:text-xl">Eine Reise auf die grüne Insel beginnt über den Wolken.</p>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
-          <p className="t-2 h-display invisible max-w-3xl text-4xl text-white [text-shadow:0_2px_30px_rgba(0,0,0,.45)] sm:text-6xl">
-            Komm mit auf eine Reise auf die <em className="text-gold-light">grüne Insel</em>.
+          <p className="t-2 h-display invisible max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] text-white [text-shadow:0_2px_30px_rgba(0,0,0,.45)]">
+            Komm mit auf die <span className="ga font-normal text-gorse">grüne Insel</span>.
           </p>
         </div>
         <div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
-          <p className="t-3 h-display invisible max-w-3xl text-4xl text-white [text-shadow:0_2px_30px_rgba(0,0,0,.55)] sm:text-6xl">
-            Entdecke Irland <em>durch meine Augen</em>.
+          <p className="t-3 h-display invisible max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] text-white [text-shadow:0_2px_30px_rgba(0,0,0,.55)]">
+            Entdecke Irland <span className="ga font-normal">durch meine Augen</span>.
           </p>
         </div>
         <div className="absolute inset-x-0 top-[18%] px-6 text-center sm:top-[16%]">
           <div className="t-4 invisible">
-            <p className="eyebrow text-white [text-shadow:0_1px_12px_rgba(0,0,0,.5)]">Fáilte – willkommen in Irland</p>
-            <p className="h-display mx-auto mt-3 max-w-2xl text-3xl text-white [text-shadow:0_2px_24px_rgba(0,0,0,.5)] sm:text-5xl">Du bist gelandet.</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/reiseblog" className="btn bg-white/90 text-moss-900 hover:bg-white">Reiseberichte lesen</Link>
+            <p lang="ga" className="ga text-2xl text-white [text-shadow:0_1px_12px_rgba(0,0,0,.5)]">{GA.landed}</p>
+            <p className="h-display mx-auto mt-2 max-w-3xl text-[clamp(2.5rem,6vw,5.5rem)] text-white [text-shadow:0_2px_24px_rgba(0,0,0,.5)]">Du bist gelandet.</p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/reiseblog" className="btn-gorse">Reiseberichte lesen</Link>
               <Link href="/karte" className="btn-light">Zur Karte</Link>
             </div>
           </div>
@@ -272,18 +277,19 @@ export function HeroJourney({ videoSrc = null }: Props) {
 
         {/* Scroll-Hinweis & Fortschritt */}
         <div className="t-hint pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 text-white/85">
-          <span className="text-xs tracking-[0.25em] uppercase">Scrollen, um zu reisen</span>
+          <span className="font-serif text-[0.95rem] italic">Scrolle, um abzuheben</span>
           <span className="relative h-10 w-[1.5px] overflow-hidden bg-white/25">
             <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_1.8s_ease-in-out_infinite] bg-white" />
           </span>
         </div>
-        <ol className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex" aria-hidden="true">
+        <ol className="absolute right-6 top-1/2 hidden -translate-y-1/2 md:block" aria-hidden="true">
+          <span className="absolute bottom-0 right-[5px] top-0 w-px bg-white/35" />
           {["Über den Wolken", "Wolkendecke", "Die Insel", "Anflug", "Küste", "Landung"].map((label, i) => {
             const active = scene >= i;
             return (
-              <li key={label} className="group flex items-center justify-end gap-3">
-                <span className={`text-[11px] tracking-wide text-white/80 opacity-0 transition-opacity group-hover:opacity-100`}>{label}</span>
-                <span className={`block h-2 w-2 rotate-45 border border-white/70 transition-colors duration-500 ${active ? "bg-gold-light" : "bg-transparent"}`} />
+              <li key={label} className="group relative flex h-7 items-center justify-end gap-3">
+                <span className="text-[0.8125rem] font-medium text-white opacity-0 transition-opacity duration-150 [text-shadow:0_1px_8px_rgba(0,0,0,.5)] group-hover:opacity-100">{label}</span>
+                <span className={`block h-[2px] rounded-full transition-[width,background-color] duration-300 ease-[var(--ease-out)] ${active ? "w-3 bg-gorse" : "w-2 bg-white/60"} ${scene === i ? "!w-5" : ""}`} />
               </li>
             );
           })}

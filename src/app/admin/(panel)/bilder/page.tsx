@@ -20,12 +20,12 @@ export default async function ImagesAdmin({ searchParams }: Props) {
     sp.filter === "ohne-ort" ? !i.placeId : sp.filter === "ohne-reise" ? !i.tripId : sp.reise ? i.tripId === sp.reise : true,
   );
   const tab = (href: string, text: string, active: boolean) => (
-    <Link href={href} className={`rounded-full px-3 py-1.5 text-sm ${active ? "bg-moss-800 text-cream" : "bg-white text-moss-900 hover:bg-moss-100"}`}>{text}</Link>
+    <Link key={href} href={href} className={`rounded-full px-3 py-1.5 text-sm ${active ? "bg-atlantic text-mist" : "bg-white text-ink hover:bg-limestone"}`}>{text}</Link>
   );
 
   return (
     <div className="max-w-6xl">
-      <h1 className="font-serif text-3xl text-moss-950">Bilder</h1>
+      <h1 className="h-section text-[2.25rem] text-ink">Bilder</h1>
       <div className="mt-6"><UploadForm trips={trips} places={places} /></div>
 
       <div className="mt-8 flex flex-wrap gap-2">
@@ -37,7 +37,7 @@ export default async function ImagesAdmin({ searchParams }: Props) {
 
       <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {images.map((img) => (
-          <li key={img.id} className="overflow-hidden rounded-2xl border border-moss-800/10 bg-white">
+          <li key={img.id} className="overflow-hidden rounded-lg border border-ink/10 bg-white">
             <img src={mediaUrl(img, img.widths[Math.min(1, img.widths.length - 1)], "webp")} alt={img.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" style={{ backgroundColor: img.color }} />
             <form action={updateImage} className="grid gap-3 p-4">
               <input type="hidden" name="id" value={img.id} />
@@ -66,7 +66,7 @@ export default async function ImagesAdmin({ searchParams }: Props) {
                 </div>
               </div>
               <details>
-                <summary className="cursor-pointer text-xs text-moss-800">Kategorien: {img.categories.join(", ") || "–"}</summary>
+                <summary className="cursor-pointer text-xs text-ink">Kategorien: {img.categories.join(", ") || "–"}</summary>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {[...new Set([...CATEGORIES, ...img.categories])].map((c) => (
                     <label key={c} className="flex items-center gap-1 text-xs"><input type="checkbox" name="categories" value={c} defaultChecked={img.categories.includes(c)} /> {c}</label>

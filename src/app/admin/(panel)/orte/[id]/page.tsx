@@ -22,9 +22,9 @@ export default async function EditPlace({ params, searchParams }: Props) {
 
   return (
     <div className="max-w-5xl">
-      <Link href="/admin/orte" className="text-sm text-stone-soft hover:underline">← Alle Orte</Link>
-      <h1 className="mb-6 mt-2 font-serif text-3xl text-moss-950">{place ? place.name : "Neuer Ort"}</h1>
-      {sp.gespeichert && <p role="status" className="mb-4 rounded-lg bg-moss-100 p-3 text-sm text-moss-800">Gespeichert.</p>}
+      <Link href="/admin/orte" className="text-sm text-ink-soft hover:underline">← Alle Orte</Link>
+      <h1 className="mb-6 mt-2 h-section text-[2.25rem] text-ink">{place ? place.name : "Neuer Ort"}</h1>
+      {sp.gespeichert && <p role="status" className="mb-4 rounded-lg bg-limestone p-3 text-sm text-ink">Gespeichert.</p>}
       {sp.fehler === "name" && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">Bitte einen Namen eingeben.</p>}
       {sp.fehler === "gps" && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">Die GPS-Koordinaten liegen nicht in Irland (Breite 51–55,6 / Länge −11 bis −5).</p>}
 
@@ -48,7 +48,7 @@ export default async function EditPlace({ params, searchParams }: Props) {
             <label className={label} htmlFor="lng">Längengrad (Lng) *</label>
             <input id="lng" name="lng" inputMode="decimal" className={`${input} font-mono`} defaultValue={place?.lng} placeholder="-9.6936" required />
           </div>
-          <p className="-mt-2 text-xs text-stone-soft md:col-span-2">Tipp: In OpenStreetMap oder Google Maps Rechtsklick auf den Ort → Koordinaten kopieren. Westliche Längen sind negativ.</p>
+          <p className="-mt-2 text-xs text-ink-soft md:col-span-2">Tipp: In OpenStreetMap oder Google Maps Rechtsklick auf den Ort → Koordinaten kopieren. Westliche Längen sind negativ.</p>
           <div className="md:col-span-2">
             <label className={label} htmlFor="desc">Kurzbeschreibung</label>
             <textarea id="desc" name="description" rows={3} className={input} defaultValue={place?.description} />
@@ -57,7 +57,7 @@ export default async function EditPlace({ params, searchParams }: Props) {
             <span className={label}>Kategorien</span>
             <div className="flex flex-wrap gap-2">
               {cats.map((c) => (
-                <label key={c} className="flex items-center gap-1.5 rounded-full border border-moss-800/15 bg-white px-2.5 py-1 text-xs">
+                <label key={c} className="flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-2.5 py-1 text-xs">
                   <input type="checkbox" name="categories" value={c} defaultChecked={place?.categories.includes(c)} /> {c}
                 </label>
               ))}
@@ -79,13 +79,13 @@ export default async function EditPlace({ params, searchParams }: Props) {
         {place && (
           <div>
             <MiniMap points={[{ id: place.id, name: place.name, lat: place.lat, lng: place.lng, href: `/karte?ort=${place.slug}` }]} />
-            <p className="mt-2 text-center text-xs text-stone-soft">Position auf der Übersichtskarte</p>
+            <p className="mt-2 text-center text-xs text-ink-soft">Position auf der Übersichtskarte</p>
           </div>
         )}
       </form>
 
       {place && (
-        <form action={deletePlace} className="mt-12 border-t border-moss-800/10 pt-6">
+        <form action={deletePlace} className="mt-12 border-t border-ink/10 pt-6">
           <input type="hidden" name="id" value={place.id} />
           <ConfirmButton className={btnDanger} message="Diesen Ort löschen? Bilder bleiben erhalten.">Ort löschen</ConfirmButton>
         </form>

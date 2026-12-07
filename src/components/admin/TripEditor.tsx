@@ -67,11 +67,11 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
       }}
       className="space-y-6"
     >
-      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-b border-moss-800/10 bg-[#f3f1ea]/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-        <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${t.status === "published" ? "bg-moss-100 text-moss-800" : "bg-gold/20 text-moss-900"}`}>
+      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-3 border-b border-ink/10 bg-mist/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+        <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${t.status === "published" ? "bg-fern/40 text-ink" : "bg-gorse/30 text-ink text-ink"}`}>
           {t.status === "published" ? "Veröffentlicht" : "Entwurf"}
         </span>
-        {msg && <span role="status" className={`text-sm ${msg.type === "ok" ? "text-moss-700" : "text-red-700"}`}>{msg.text}</span>}
+        {msg && <span role="status" className={`text-sm ${msg.type === "ok" ? "text-atlantic-light" : "text-red-700"}`}>{msg.text}</span>}
         <div className="ml-auto flex flex-wrap gap-2">
           {trip && t.status === "published" && <a href={`/reiseblog/${t.slug}`} target="_blank" className={btnSecondary}>Ansehen ↗</a>}
           <button type="button" className={btnSecondary} disabled={pending} onClick={() => submit("draft")}>Als Entwurf speichern</button>
@@ -80,7 +80,7 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
       </div>
 
       <section className={card}>
-        <h2 className="mb-4 font-serif text-xl text-moss-950">Grunddaten</h2>
+        <h2 className="mb-4 h-section text-[1.35rem] text-ink">Grunddaten</h2>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
             <label className={label} htmlFor="title">Titel *</label>
@@ -105,7 +105,7 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
           <div>
             <label className={label} htmlFor="pub">Veröffentlichungsdatum</label>
             <input id="pub" type="datetime-local" className={input} value={t.publishDate} onChange={(e) => set("publishDate", e.target.value)} />
-            <p className="mt-1 text-xs text-stone-soft">Liegt das Datum in der Zukunft, erscheint der Bericht automatisch erst dann.</p>
+            <p className="mt-1 text-xs text-ink-soft">Liegt das Datum in der Zukunft, erscheint der Bericht automatisch erst dann.</p>
           </div>
           <div>
             <span className={label}>Regionen</span>
@@ -113,7 +113,7 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
               {[...new Set([...REGIONS, ...t.regions])].map((r) => {
                 const on = t.regions.includes(r);
                 return (
-                  <button key={r} type="button" aria-pressed={on} onClick={() => set("regions", on ? t.regions.filter((x) => x !== r) : [...t.regions, r])} className={`rounded-full border px-2.5 py-1 text-xs ${on ? "border-moss-800 bg-moss-800 text-cream" : "border-moss-800/20 bg-white"}`}>
+                  <button key={r} type="button" aria-pressed={on} onClick={() => set("regions", on ? t.regions.filter((x) => x !== r) : [...t.regions, r])} className={`rounded-full border px-2.5 py-1 text-xs ${on ? "border-ink bg-atlantic text-mist" : "border-ink/20 bg-white"}`}>
                     {r}
                   </button>
                 );
@@ -138,7 +138,7 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-xl text-moss-950">Reisetage</h2>
+          <h2 className="h-section text-[1.35rem] text-ink">Reisetage</h2>
           <button
             type="button"
             className={btnSecondary}
@@ -147,12 +147,12 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
             + Tag hinzufügen
           </button>
         </div>
-        {t.days.length === 0 && <p className="text-sm text-stone-soft">Noch keine Reisetage – füge den ersten Tag hinzu.</p>}
+        {t.days.length === 0 && <p className="text-sm text-ink-soft">Noch keine Reisetage – füge den ersten Tag hinzu.</p>}
         {t.days.map((d, i) => (
           <fieldset key={d.id} className={card}>
             <legend className="sr-only">Tag {i + 1}</legend>
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="font-serif text-lg text-gold">Tag {i + 1}</span>
+              <span className="text-[0.9375rem] font-semibold tabular-nums text-gorse-deep">Tag {i + 1}</span>
               <div className="ml-auto flex gap-1">
                 <button type="button" className={btnSecondary} onClick={() => moveDay(i, -1)} aria-label="Nach oben">↑</button>
                 <button type="button" className={btnSecondary} onClick={() => moveDay(i, 1)} aria-label="Nach unten">↓</button>
@@ -183,12 +183,12 @@ export function TripEditor({ trip, images, places }: { trip: Trip | null; images
                   {places.map((p) => {
                     const on = d.placeIds.includes(p.id);
                     return (
-                      <button key={p.id} type="button" aria-pressed={on} onClick={() => setDay(i, { placeIds: on ? d.placeIds.filter((x) => x !== p.id) : [...d.placeIds, p.id] })} className={`rounded-full border px-2.5 py-1 text-xs ${on ? "border-moss-800 bg-moss-800 text-cream" : "border-moss-800/20 bg-white"}`}>
+                      <button key={p.id} type="button" aria-pressed={on} onClick={() => setDay(i, { placeIds: on ? d.placeIds.filter((x) => x !== p.id) : [...d.placeIds, p.id] })} className={`rounded-full border px-2.5 py-1 text-xs ${on ? "border-ink bg-atlantic text-mist" : "border-ink/20 bg-white"}`}>
                         {p.name}
                       </button>
                     );
                   })}
-                  <a href="/admin/orte/neu" target="_blank" className="rounded-full border border-dashed border-moss-800/30 px-2.5 py-1 text-xs text-stone-soft">+ neuer Ort ↗</a>
+                  <a href="/admin/orte/neu" target="_blank" className="rounded-full border border-dashed border-ink/30 px-2.5 py-1 text-xs text-ink-soft">+ neuer Ort ↗</a>
                 </div>
               </div>
             </div>

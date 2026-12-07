@@ -14,10 +14,10 @@ const PAGES = [
 export default function PagesAdmin() {
   return (
     <div className="max-w-3xl">
-      <h1 className="font-serif text-3xl text-moss-950">Seiten</h1>
+      <h1 className="h-section text-[2.25rem] text-ink">Seiten</h1>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {PAGES.map(([k, l]) => (
-          <li key={k}><Link href={`/admin/seiten/${k}`} className={`${card} block hover:border-moss-800/30`}>{l}</Link></li>
+          <li key={k}><Link href={`/admin/seiten/${k}`} className={`${card} block hover:border-ink/30`}>{l}</Link></li>
         ))}
       </ul>
     </div>

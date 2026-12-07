@@ -52,7 +52,7 @@ export function PageEditor({ pageKey, page, images, withSections = true }: { pag
             <fieldset key={i} className={card}>
               <legend className="sr-only">Abschnitt {i + 1}</legend>
               <div className="mb-3 flex items-center gap-2">
-                <span className="text-xs font-semibold text-gold">Abschnitt {i + 1}</span>
+                <span className="text-xs font-semibold text-gorse-deep">Abschnitt {i + 1}</span>
                 <div className="ml-auto flex gap-1">
                   <button type="button" className={btnSecondary} onClick={() => move(i, -1)} aria-label="Nach oben">↑</button>
                   <button type="button" className={btnSecondary} onClick={() => move(i, 1)} aria-label="Nach unten">↓</button>
@@ -83,7 +83,7 @@ export function PageEditor({ pageKey, page, images, withSections = true }: { pag
 
       <div className="flex items-center gap-3">
         <button className={btnPrimary} disabled={pending}>{pending ? "Speichere …" : "Speichern"}</button>
-        {msg && <span role="status" className="text-sm text-moss-700">{msg}</span>}
+        {msg && <span role="status" className="text-sm text-atlantic-light">{msg}</span>}
       </div>
     </form>
   );

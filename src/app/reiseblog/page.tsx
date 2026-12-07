@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { TripCard } from "@/components/TripCard";
+import { TripFeature, TripRow } from "@/components/TripCard";
 import { SimpleHeader } from "@/components/PageHero";
 import { getContext, coverOf } from "@/lib/queries";
+import { GA } from "@/lib/irish";
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
@@ -15,18 +16,24 @@ export default async function BlogPage() {
   const [first, ...rest] = ctx.trips;
   return (
     <main>
-      <SimpleHeader eyebrow="Reiseblog" title="Meine Reisen nach Irland" intro="Jede Reise ist anders – mal Sonne, mal Sturm, immer Geschichten. Hier findest du alle Berichte, die neuesten zuerst." />
-      <section className="texture-linen pb-24">
+      <SimpleHeader
+        ga={GA.blog}
+        kicker={`${ctx.trips.length} ${ctx.trips.length === 1 ? "Reise" : "Reisen"}`}
+        title="Meine Reisen nach Irland"
+        intro="Jede Reise ist anders – mal Sonne, mal Sturm, immer Geschichten. Hier findest du alle Berichte, die neuesten zuerst."
+      />
+      <section className="pb-28">
         <div className="container-page">
-          {!first && <p className="text-stone-soft">Noch keine Reiseberichte veröffentlicht.</p>}
-          {first && (
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div className="lg:col-span-2 lg:[&_article]:grid lg:[&_article]:grid-cols-[1.3fr_1fr] lg:[&_article>div:first-child]:aspect-auto lg:[&_article>div:first-child]:min-h-[440px]">
-                <TripCard trip={first} cover={coverOf(ctx, first.coverImageId)} large headingLevel={2} />
+          {!first && <p className="font-serif text-lg text-ink-soft">Noch keine Reiseberichte veröffentlicht.</p>}
+          {first && <TripFeature trip={first} cover={coverOf(ctx, first.coverImageId)} />}
+          {rest.length > 0 && (
+            <div className="mt-24">
+              <h2 className="h-section text-2xl text-ink">Frühere Reisen</h2>
+              <div className="mt-6 border-b border-ink/15">
+                {rest.map((t, i) => (
+                  <TripRow key={t.id} trip={t} index={i + 1} cover={coverOf(ctx, t.coverImageId)} />
+                ))}
               </div>
-              {rest.map((t) => (
-                <TripCard key={t.id} trip={t} cover={coverOf(ctx, t.coverImageId)} large headingLevel={2} />
-              ))}
             </div>
           )}
         </div>

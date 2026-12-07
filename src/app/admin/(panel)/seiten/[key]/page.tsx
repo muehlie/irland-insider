@@ -13,8 +13,8 @@ export default async function EditPage({ params }: { params: Promise<{ key: stri
   const db = await readDb();
   return (
     <div className="max-w-4xl">
-      <Link href="/admin/seiten" className="text-sm text-stone-soft hover:underline">← Alle Seiten</Link>
-      <h1 className="mb-6 mt-2 font-serif text-3xl text-moss-950">{db.pages[key as PageKey].title || key}</h1>
+      <Link href="/admin/seiten" className="text-sm text-ink-soft hover:underline">← Alle Seiten</Link>
+      <h1 className="mb-6 mt-2 h-section text-[2.25rem] text-ink">{db.pages[key as PageKey].title || key}</h1>
       <PageEditor pageKey={key} page={db.pages[key as PageKey]} images={pickImages(db)} withSections={key !== "home"} />
     </div>
   );

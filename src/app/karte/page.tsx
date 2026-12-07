@@ -3,6 +3,7 @@ import { SimpleHeader } from "@/components/PageHero";
 import { IrelandMap, type MapPlace } from "@/components/IrelandMap";
 import { getContext, imagesForPlace, tripsForPlace, visiblePlaces } from "@/lib/queries";
 import { mediaUrl } from "@/lib/media";
+import { GA } from "@/lib/irish";
 
 export const metadata: Metadata = {
   title: "Irland-Karte",
@@ -36,8 +37,8 @@ export default async function MapPage({ searchParams }: Props) {
 
   return (
     <main>
-      <SimpleHeader eyebrow="Karte" title="Meine Orte in Irland" intro="Jeder Punkt ist ein Ort, an dem ich unterwegs war und fotografiert habe. Filtere nach Reise, Region oder Thema." />
-      <section className="texture-linen pb-24">
+      <SimpleHeader ga={GA.map} kicker={`${places.length} Orte`} title="Meine Orte in Irland" intro="Jeder Punkt ist ein Ort, an dem ich unterwegs war und fotografiert habe. Filtere nach Reise, Region oder Thema." />
+      <section className="pb-28">
         <div className="container-page">
           <IrelandMap places={places} initialSlug={ort} />
         </div>

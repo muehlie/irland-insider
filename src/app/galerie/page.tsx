@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Gallery } from "@/components/Gallery";
 import { SimpleHeader } from "@/components/PageHero";
 import { getContext, toGalleryItems } from "@/lib/queries";
+import { GA, regionGa } from "@/lib/irish";
 
 export const metadata: Metadata = {
   title: "Bildergalerie",
@@ -40,8 +41,8 @@ export default async function GalleryPage({ searchParams }: Props) {
       href={to}
       scroll={false}
       aria-current={active ? "true" : undefined}
-      className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-        active ? "border-moss-800 bg-moss-800 text-cream" : "border-moss-800/15 bg-white/70 text-moss-900 hover:border-moss-800/50"
+      className={`rounded-full border px-3.5 py-1.5 text-[0.9375rem] transition-[transform,background-color,border-color,color] duration-150 ease-out active:scale-[0.97] ${
+        active ? "border-atlantic bg-atlantic text-mist" : "border-ink/15 text-ink hover:border-ink/50"
       }`}
     >
       {children}
@@ -50,29 +51,34 @@ export default async function GalleryPage({ searchParams }: Props) {
 
   return (
     <main>
-      <SimpleHeader eyebrow="Bildergalerie" title={place ? place.name : trip ? trip.title : "Irland in Bildern"} intro={place ? place.description : "Alle Fotos meiner Reisen. Filtere nach Reise, Ort oder Thema – ein Klick öffnet das Bild in voller Größe."} />
-      <section className="texture-linen pb-24">
+      <SimpleHeader
+        ga={place ? regionGa(place.region) ?? GA.gallery : GA.gallery}
+        kicker={place ? place.region : `${ctx.publicImages.length} Fotos`}
+        title={place ? place.name : trip ? trip.title : "Irland in Bildern"}
+        intro={place ? place.description : "Alle Fotos meiner Reisen. Filtere nach Reise, Ort oder Thema – ein Klick öffnet das Bild in voller Größe."}
+      />
+      <section className="pb-28">
         <div className="container-page">
-          <div className="space-y-4 rounded-2xl bg-cream/70 p-5 sm:p-6" role="group" aria-label="Filter">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-24 text-xs font-semibold uppercase tracking-[0.18em] text-stone-soft">Reise</span>
+          <div className="divide-y divide-ink/10 border-y border-ink/15" role="group" aria-label="Filter">
+            <div className="flex flex-wrap items-center gap-2 py-3.5">
+              <span className="label w-24">Reise</span>
               <Chip active={!trip} to={href({ reise: undefined })}>Alle</Chip>
               {ctx.trips.map((t) => (
                 <Chip key={t.id} active={trip?.id === t.id} to={href({ reise: t.slug })}>{t.title}</Chip>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-24 text-xs font-semibold uppercase tracking-[0.18em] text-stone-soft">Kategorie</span>
+            <div className="flex flex-wrap items-center gap-2 py-3.5">
+              <span className="label w-24">Kategorie</span>
               <Chip active={!category} to={href({ kategorie: undefined })}>Alle</Chip>
               {usedCategories.map((c) => (
                 <Chip key={c} active={category === c} to={href({ kategorie: c })}>{c}</Chip>
               ))}
             </div>
-            <details className="group" open={!!place}>
-              <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-[0.18em] text-stone-soft">
-                <span className="inline-flex items-center gap-2">Orte <span className="transition-transform group-open:rotate-90">›</span></span>
+            <details className="group py-3.5" open={!!place}>
+              <summary className="label cursor-pointer list-none">
+                <span className="inline-flex items-center gap-2">Orte <span className="transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-90">›</span></span>
               </summary>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 sm:pl-[6.5rem]">
                 <Chip active={!place} to={href({ ort: undefined })}>Alle Orte</Chip>
                 {placesWithImages.map((p) => (
                   <Chip key={p.id} active={place?.id === p.id} to={href({ ort: p.slug })}>{p.name}</Chip>
@@ -81,9 +87,9 @@ export default async function GalleryPage({ searchParams }: Props) {
             </details>
           </div>
 
-          <p className="mt-8 text-sm text-stone-soft" aria-live="polite">{images.length} {images.length === 1 ? "Bild" : "Bilder"}</p>
+          <p className="mt-8 text-[0.9375rem] tabular-nums text-ink-soft" aria-live="polite">{images.length} {images.length === 1 ? "Bild" : "Bilder"}</p>
           <div className="mt-4">
-            {images.length > 0 ? <Gallery images={toGalleryItems(ctx, images)} layout="masonry" /> : <p className="py-16 text-center text-stone-soft">Keine Bilder für diese Auswahl.</p>}
+            {images.length > 0 ? <Gallery images={toGalleryItems(ctx, images)} layout="masonry" /> : <p className="py-16 text-center font-serif text-lg text-ink-soft">Keine Bilder für diese Auswahl. Nimm einen Filter heraus, um mehr zu sehen.</p>}
           </div>
         </div>
       </section>

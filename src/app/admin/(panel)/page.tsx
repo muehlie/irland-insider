@@ -19,8 +19,8 @@ export default async function Dashboard() {
   const recent = [...db.trips].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 5);
   return (
     <div className="max-w-5xl">
-      <h1 className="font-serif text-3xl text-moss-950">Willkommen zurück</h1>
-      <p className="mt-1 text-stone-soft">Was möchtest du heute über Irland erzählen?</p>
+      <h1 className="h-section text-[2.25rem] text-ink">Willkommen zurück</h1>
+      <p className="mt-1 text-ink-soft">Was möchtest du heute über Irland erzählen?</p>
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href="/admin/reisen/neu" className={btnPrimary}>+ Neuer Reisebericht</Link>
         <Link href="/admin/bilder" className={btnSecondary}>Bilder hochladen</Link>
@@ -28,19 +28,19 @@ export default async function Dashboard() {
       </div>
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
         {stats.map(([l, n, href]) => (
-          <Link key={l} href={href} className={`${card} hover:border-moss-800/30`}>
-            <p className="text-3xl font-serif text-moss-900">{n}</p>
-            <p className="mt-1 text-sm text-stone-soft">{l}</p>
+          <Link key={l} href={href} className={`${card} hover:border-ink/30`}>
+            <p className="h-section text-[2.25rem] tabular-nums text-ink">{n}</p>
+            <p className="mt-1 text-sm text-ink-soft">{l}</p>
           </Link>
         ))}
       </div>
       <section className={`${card} mt-8`}>
-        <h2 className="font-serif text-xl text-moss-950">Zuletzt bearbeitet</h2>
-        <ul className="mt-3 divide-y divide-moss-800/10">
+        <h2 className="h-section text-[1.35rem] text-ink">Zuletzt bearbeitet</h2>
+        <ul className="mt-3 divide-y divide-ink/10">
           {recent.map((t) => (
             <li key={t.id} className="flex items-center justify-between gap-4 py-3">
-              <Link href={`/admin/reisen/${t.id}`} className="font-medium text-moss-900 hover:underline">{t.title}</Link>
-              <span className="text-xs text-stone-soft">{fmtDate(t.updatedAt)}</span>
+              <Link href={`/admin/reisen/${t.id}`} className="font-medium text-ink hover:underline">{t.title}</Link>
+              <span className="text-xs text-ink-soft">{fmtDate(t.updatedAt)}</span>
             </li>
           ))}
         </ul>
